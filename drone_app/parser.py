@@ -207,8 +207,7 @@ class UlgParser:
             raise ValueError("dataset is empty or has no timestamp column")
 
         df['timestamp'] = pd.to_timedelta(df['timestamp'], unit='us')
-        df.set_index('timestamp', inplace=True)
-        df = df.sort_index()
+        df = df.set_index('timestamp').sort_index()
 
         prefix = topic if multi_instance == 0 else f"{topic}_{multi_instance}"
         if instance_count == 1:
